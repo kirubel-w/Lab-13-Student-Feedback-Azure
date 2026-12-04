@@ -14,7 +14,7 @@ const router = express.Router()
 
 // GET route - Display the home page
 router.get('/', function (req, res, next) {
-    res.render('index', { title: 'Feedback app', author: 'Clara' })
+    res.render('index', { title: 'Feedback app', author: 'Kirubel', timePageLoadedAt: new Date() })
 })
 
 // GET route - Display the student feedback form
