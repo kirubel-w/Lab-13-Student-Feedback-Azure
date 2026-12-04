@@ -1,0 +1,45 @@
+{{!-- Display the admin page heading --}}
+<h1>Admin Page, All Feedback</h1>
+
+{{!-- Check if feedback records exist in the database --}}
+{{# if feedback}}
+<table>
+
+    {{!-- Define the table column headings --}}
+    <thead>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Comments</th>
+        <th>Current Student</th>
+        <th>Department(s)</th>
+        <th>Created At</th>
+    </thead>
+
+    <tbody>
+
+        {{!-- Loop through each feedback record --}}
+        {{#each feedback }}
+        <tr>
+            {{!-- Display the feedback details --}}
+            <td>{{ this.id }}</td>
+            <td>{{ this.name }}</td>
+            <td>{{ this.email }}</td>
+            <td>{{ this.comments }}</td>
+            <td>{{ this.isCurrentStudent }}</td>
+
+            {{!-- Display the departments identified by the LLM --}}
+            <td>{{ this.departments }}</td>
+
+            {{!-- Display when the feedback was created --}}
+            <td>{{ this.createdAt }}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+{{!-- Display a message if no feedback records exist --}}
+{{else}}
+<p>No feedback in database!</p>
+
+{{/if}}

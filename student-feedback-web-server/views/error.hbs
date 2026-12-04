@@ -1,0 +1,15 @@
+{{!-- Display the error page heading --}}
+<h1>Error</h1>
+
+{{!-- Inform the user that an error occurred --}}
+<p>We're so sorry - something went wrong.</p>
+
+<p></p>
+{{!-- Display the error message if one is provided --}}
+{{#if message}}
+{{ message }}
+{{/if}}
+</p>
+
+{{!-- Provide a link to return to the home page --}}
+<a href="/">Return to the home page</a>
