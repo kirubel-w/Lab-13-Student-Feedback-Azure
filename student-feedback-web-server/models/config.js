@@ -6,7 +6,10 @@ module.exports = {
         'storage': 'feedback.sqlite', // Local database file
         'dialect': 'sqlite' // Use SQLite as the database
     },
-
+    'test': {
+        'storage': ':memory:',
+        'dialect': 'sqlite'
+    },
     // Production database configuration for Azure
     'production': {
 
@@ -25,6 +28,10 @@ module.exports = {
                 'require': true, // Require an encrypted connection
                 'rejectUnauthorized': false // Disable SSL certificate verification
             }
+        },
+        'test': {
+            'storage': 'test_feedback.sqlite', // Local test database file
+            'dialect': 'sqlite' // Use SQLite for testing
         }
     }
 }
